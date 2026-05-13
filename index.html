@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vons Vizuals — Image making, productions, creative support. Photography and video.">
+    <meta property="og:title" content="Vons Vizuals®">
+    <meta property="og:description" content="Image making, productions, creative support.">
+    <meta property="og:type" content="website">
+    <title>Vons Vizuals®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000;
+            --white: #fff;
+            --red: #ff2b2b;
+            --grey: #888;
+            --border: rgba(255,255,255,0.12);
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--white);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background 0.2s;
+            mix-blend-mode: difference;
+        }
+        .cursor.hover {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute; top: -100%; left: 20px;
+            padding: 8px 16px; background: var(--red); color: var(--white);
+            text-decoration: none; font-size: 11px; letter-spacing: 0.1em;
+            text-transform: uppercase; z-index: 99999;
+        }
+        .skip-link:focus { top: 20px; }
+
+        /* ─── HEADER ─── */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 40px;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .logo sup {
+            font-size: 7px;
+            vertical-align: super;
+            letter-spacing: 0;
+        }
+
+        .nav {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .nav a {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .nav a:hover { opacity: 1; }
+        .nav .nav-divider {
+            width: 1px; height: 14px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg video {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 60%);
+        }
+
+        .hero-body {
+            position: relative;
+            z-index: 2;
+            padding: 0 40px 48px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(64px, 14vw, 200px);
+            line-height: 0.88;
+            letter-spacing: -0.03em;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .hero-title em {
+            font-style: normal;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.5);
+            color: transparent;
+        }
+
+        .hero-footer {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 40px 40px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            margin-top: 24px;
+        }
+
+        .hero-tagline {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            max-width: 260px;
+            line-height: 1.8;
+        }
+
+        .hero-scroll-hint {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .scroll-line {
+            width: 40px; height: 1px;
+            background: rgba(255,255,255,0.3);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%,100% { transform: scaleX(1); opacity: 0.3; }
+            50% { transform: scaleX(1.5); opacity: 0.7; }
+        }
+
+        /* ─── TICKER ─── */
+        .ticker-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            background: var(--black);
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 0;
+            animation: ticker 28s linear infinite;
+            white-space: nowrap;
+            width: max-content;
+        }
+
+        .ticker-track:hover { animation-play-state: paused; }
+
+        @keyframes ticker {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            padding: 0 32px;
+        }
+
+        .ticker-item span {
+            color: rgba(255,255,255,0.15);
+            margin: 0 12px;
+        }
+
+        /* ─── SECTION HEADERS ─── */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 60px 40px 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(48px, 8vw, 100px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+        }
+
+        .section-meta {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        /* ─── FILTER ─── */
+        .filter-bar {
+            display: flex;
+            gap: 0;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            background: none;
+            border: none;
+            cursor: none;
+            padding: 16px 20px;
+            border-right: 1px solid var(--border);
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+        .filter-btn:first-child { padding-left: 0; }
+        .filter-btn:hover, .filter-btn.active { color: var(--white); }
+        .filter-btn.active {
+            position: relative;
+        }
+        .filter-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: var(--white);
+        }
+
+        /* ─── PORTFOLIO GRID ─── */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 28vw;
+            gap: 2px;
+            background: #111;
+        }
+
+        .p-item {
+            position: relative;
+            overflow: hidden;
+            background: #111;
+            cursor: none;
+        }
+
+        .p-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s;
+            filter: grayscale(15%);
+        }
+
+        .p-item:hover img {
+            transform: scale(1.04);
+            filter: grayscale(0%);
+        }
+
+        .p-item-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .p-item:hover .p-item-overlay { opacity: 1; }
+
+        .p-item-title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--white);
+            line-height: 1.4;
+        }
+
+        .p-item-cat {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-top: 4px;
+        }
+
+        /* Grid layout rules */
+        .p-item.col-4 { grid-column: span 4; }
+        .p-item.col-3 { grid-column: span 3; }
+        .p-item.col-6 { grid-column: span 6; }
+        .p-item.col-8 { grid-column: span 8; }
+        .p-item.col-5 { grid-column: span 5; }
+        .p-item.col-7 { grid-column: span 7; }
+        .p-item.col-12 { grid-column: span 12; }
+        .p-item.row-2 { grid-row: span 2; }
+
+        /* ─── WORKS INDEX ─── */
+        .works-index {
+            padding: 0 40px;
+        }
+
+        .works-row {
+            display: flex;
+            align-items: center;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: none;
+            gap: 0;
+            transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .works-row:hover {
+            padding-left: 24px;
+        }
+
+        .works-row-num {
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: var(--grey);
+            width: 48px;
+            flex-shrink: 0;
+        }
+
+        .works-row-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 300;
+            font-size: clamp(18px, 2.5vw, 32px);
+            letter-spacing: -0.01em;
+            color: var(--white);
+            flex: 1;
+            transition: color 0.2s;
+        }
+
+        .works-row:hover .works-row-title { color: var(--white); }
+
+        .works-row-cat {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            width: 140px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .works-row-year {
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.2);
+            width: 60px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .works-row-arrow {
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            margin-left: 24px;
+            transition: transform 0.3s, color 0.2s;
+        }
+
+        .works-row:hover .works-row-arrow {
+            transform: translateX(6px);
+            color: var(--white);
+        }
+
+        /* ─── MOTION CTA ─── */
+        .motion-cta-section {
+            background: var(--black);
+            border-top: 1px solid var(--border);
+        }
+
+        .motion-cta-inner {
+            position: relative;
+            overflow: hidden;
+            min-height: 56vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px 40px;
+            cursor: none;
+        }
+
+        .motion-cta-inner:hover .motion-cta-bg-word { opacity: 0.055; }
+
+        .motion-cta-bg-word {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(100px, 22vw, 300px);
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: var(--white);
+            opacity: 0.03;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .motion-cta-scanlines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 3px,
+                rgba(255,255,255,0.012) 3px,
+                rgba(255,255,255,0.012) 4px
+            );
+        }
+
+        .motion-cta-kicker {
+            font-size: 9px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .motion-cta-headline {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(48px, 9vw, 120px);
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .motion-cta-headline em {
+            font-style: normal;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.35);
+            color: transparent;
+        }
+
+        .motion-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            position: relative;
+        }
+
+        .motion-cta-tags {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .motion-cta-tag {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 14px;
+        }
+
+        .motion-cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: clamp(11px, 1.2vw, 14px);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--white);
+            text-decoration: none;
+            padding: 18px 32px;
+            white-space: nowrap;
+            transition: background 0.25s, color 0.25s, gap 0.3s;
+            flex-shrink: 0;
+        }
+
+        .motion-cta-link:hover {
+            background: transparent;
+            color: var(--white);
+            gap: 24px;
+        }
+
+        .motion-cta-link svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            transition: transform 0.3s;
+        }
+
+        .motion-cta-link:hover svg { transform: translateX(4px); }
+
+        .motion-cta-divider {
+            position: absolute;
+            bottom: 0; left: 40px; right: 40px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        @media (max-width: 960px) {
+            .motion-cta-inner { padding: 48px 24px; min-height: 44vh; }
+            .motion-cta-row { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 600px) {
+            .motion-cta-tags { display: none; }
+        }
+
+        .btn-outline {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 14px 24px;
+            transition: border-color 0.2s, background 0.2s, color 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-fill {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            text-decoration: none;
+            background: var(--white);
+            border: 1px solid var(--white);
+            padding: 14px 24px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-fill:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-section {
+            padding: 120px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-bg-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(80px, 18vw, 260px);
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.025);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .contact-kicker {
+            font-size: 9px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--grey);
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .contact-headline {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: clamp(36px, 7vw, 96px);
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .contact-email-link {
+            display: inline-block;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 300;
+            font-size: clamp(14px, 2.5vw, 28px);
+            letter-spacing: 0.05em;
+            color: var(--white);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 4px;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+        .contact-email-link:hover { border-color: var(--white); }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-copy {
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--white); }
+
+        /* ─── TRANSITIONS ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                        transform 0.7s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.in { opacity: 1; transform: none; }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .p-item img { transition: none; }
+            .ticker-track { animation: none; }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 960px) {
+            .header { padding: 20px 24px; }
+            .hero-body { padding: 0 24px 40px; }
+            .hero-footer { padding: 16px 24px 32px; }
+            .section-header { padding: 48px 24px 24px; }
+            .filter-bar { padding: 0 24px; }
+            .works-index { padding: 0 24px; }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 48vw; }
+            .p-item.col-4, .p-item.col-3, .p-item.col-5, .p-item.col-7 { grid-column: span 1; }
+            .p-item.col-6, .p-item.col-8, .p-item.col-12 { grid-column: span 2; }
+            .p-item.row-2 { grid-row: span 1; }
+            .footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+            .contact-section { padding: 80px 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .nav { gap: 16px; }
+            .nav a { font-size: 9px; }
+            .nav .nav-divider { display: none; }
+            .hero-title { font-size: clamp(44px, 16vw, 80px); }
+            .section-label { font-size: clamp(36px, 10vw, 60px); }
+            .works-row-cat, .works-row-year { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="#" class="logo">Vons Vizuals<sup>®</sup></a>
+    <nav class="nav" aria-label="Main navigation">
+        <a href="#portfolio">Photography</a>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="motion/index.html">Motion</a>
+    </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-bg" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+            <source src="video/hero-bg.mp4" type="video/mp4">
+            <source src="https://cdn.coverr.co/videos/coverr-blurred-lights-at-night-4447/1080p.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-body">
+        <p class="hero-eyebrow reveal">Photography &nbsp;·&nbsp; Motion &nbsp;·&nbsp; Creative Direction</p>
+        <h1 class="hero-title reveal reveal-delay-1">
+            <span>VONS</span><br>
+            <em>VIZUALS</em>
+        </h1>
+    </div>
+    <div class="hero-footer">
+        <p class="hero-tagline">Image making,<br>productions,<br>creative support.</p>
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+        <span class="ticker-item">Editorial <span>·</span></span>
+        <span class="ticker-item">Portraits <span>·</span></span>
+        <span class="ticker-item">Commercial <span>·</span></span>
+        <span class="ticker-item">Motion <span>·</span></span>
+        <span class="ticker-item">Fashion <span>·</span></span>
+        <span class="ticker-item">Environments <span>·</span></span>
+        <span class="ticker-item">Events <span>·</span></span>
+        <span class="ticker-item">Experimental <span>·</span></span>
+        <span class="ticker-item">Film <span>·</span></span>
+        <span class="ticker-item">Digital <span>·</span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item">Editorial <span>·</span></span>
+        <span class="ticker-item">Portraits <span>·</span></span>
+        <span class="ticker-item">Commercial <span>·</span></span>
+        <span class="ticker-item">Motion <span>·</span></span>
+        <span class="ticker-item">Fashion <span>·</span></span>
+        <span class="ticker-item">Environments <span>·</span></span>
+        <span class="ticker-item">Events <span>·</span></span>
+        <span class="ticker-item">Experimental <span>·</span></span>
+        <span class="ticker-item">Film <span>·</span></span>
+        <span class="ticker-item">Digital <span>·</span></span>
+    </div>
+</div>
+
+<!-- PORTFOLIO GRID -->
+<section id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="section-header reveal">
+        <h2 id="portfolio-heading" class="section-label">Photography</h2>
+        <div class="section-meta">
+            Research by:<br>
+            All &nbsp;·&nbsp; Commercial &nbsp;·&nbsp; Personal
+        </div>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter portfolio">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="editorial">Editorial</button>
+        <button class="filter-btn" data-filter="portraits">Portraits</button>
+        <button class="filter-btn" data-filter="environments">Environments</button>
+        <button class="filter-btn" data-filter="experimental">Experimental</button>
+    </div>
+
+    <div class="portfolio-grid">
+        <div class="p-item col-6" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-1.jpg" alt="Portrait 01" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 01</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-3" data-category="editorial" tabindex="0">
+            <img src="Site Photos/photo-2.jpg" alt="Editorial 02" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 02</div><div class="p-item-cat">Editorial &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-3" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-3.jpg" alt="Portrait 03" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 03</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-4" data-category="environments" tabindex="0">
+            <img src="Site Photos/photo-4.jpg" alt="Environment 04" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 04</div><div class="p-item-cat">Environment &nbsp;·&nbsp; 2023</div></div>
+        </div>
+        <div class="p-item col-4" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-5.jpg" alt="Portrait 05" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 05</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-4" data-category="editorial" tabindex="0">
+            <img src="Site Photos/photo-6.jpg" alt="Editorial 06" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 06</div><div class="p-item-cat">Editorial &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-6" data-category="experimental" tabindex="0">
+            <img src="Site Photos/photo-7.jpg" alt="Experimental 07" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 07</div><div class="p-item-cat">Experimental &nbsp;·&nbsp; 2023</div></div>
+        </div>
+        <div class="p-item col-6" data-category="environments" tabindex="0">
+            <img src="Site Photos/photo-8.jpg" alt="Environment 08" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 08</div><div class="p-item-cat">Environment &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-4" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-9.jpg" alt="Portrait 09" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 09</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-4" data-category="editorial" tabindex="0">
+            <img src="Site Photos/photo-10.jpg" alt="Editorial 10" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 10</div><div class="p-item-cat">Editorial &nbsp;·&nbsp; 2023</div></div>
+        </div>
+        <div class="p-item col-4" data-category="experimental" tabindex="0">
+            <img src="Site Photos/photo-11.jpg" alt="Experimental 11" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 11</div><div class="p-item-cat">Experimental &nbsp;·&nbsp; 2023</div></div>
+        </div>
+        <div class="p-item col-6" data-category="editorial" tabindex="0">
+            <img src="Site Photos/photo-12.jpg" alt="Editorial 12" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 12</div><div class="p-item-cat">Editorial &nbsp;·&nbsp; 2024</div></div>
+        </div>
+        <div class="p-item col-6" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-13.jpg" alt="Portrait 13" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 13</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2025</div></div>
+        </div>
+        <div class="p-item col-4" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-14.jpg" alt="Portrait 14" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 14</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2025</div></div>
+        </div>
+        <div class="p-item col-4" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-15.jpg" alt="Portrait 15" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 15</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2025</div></div>
+        </div>
+        <div class="p-item col-4" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-16.jpg" alt="Portrait 16" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 16</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2025</div></div>
+        </div>
+        <div class="p-item col-12" data-category="portraits" tabindex="0">
+            <img src="Site Photos/photo-17.jpg" alt="Portrait 17" loading="lazy">
+            <div class="p-item-overlay"><div class="p-item-title">Project 17</div><div class="p-item-cat">Portrait &nbsp;·&nbsp; 2023</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKS INDEX -->
+<section id="works" aria-labelledby="works-heading">
+    <div class="section-header reveal">
+        <h2 id="works-heading" class="section-label">In Series</h2>
+        <div class="section-meta">
+            Selected works<br>2021 — Present
+        </div>
+    </div>
+
+    <div class="works-index">
+        <a href="projects/AL-Laude/index.html" class="works-row reveal" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">01</span>
+            <span class="works-row-title">AL Laude</span>
+            <span class="works-row-cat">Commercial</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Automotive/index.html" class="works-row reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">02</span>
+            <span class="works-row-title">Automotive</span>
+            <span class="works-row-cat">Automotive</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Beach-Portraits/index.html" class="works-row reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">03</span>
+            <span class="works-row-title">Beach Portraits</span>
+            <span class="works-row-cat">Portrait</span>
+            <span class="works-row-year">2024</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/LIFT-MIAMI/index.html" class="works-row reveal reveal-delay-3" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">04</span>
+            <span class="works-row-title">LIFT MIAMI</span>
+            <span class="works-row-cat">Events</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Monarch-Air-Group/index.html" class="works-row reveal" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">05</span>
+            <span class="works-row-title">Monarch Air Group</span>
+            <span class="works-row-cat">Commercial</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Nightlife/index.html" class="works-row reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">06</span>
+            <span class="works-row-title">Nightlife</span>
+            <span class="works-row-cat">Events</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Rolling-Loud/index.html" class="works-row reveal reveal-delay-2" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">07</span>
+            <span class="works-row-title">Rolling Loud 10 Year</span>
+            <span class="works-row-cat">Events / Portrait</span>
+            <span class="works-row-year">2024</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Too-Turnt-Tea-x-BOXX/index.html" class="works-row reveal reveal-delay-3" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">08</span>
+            <span class="works-row-title">Too Turnt Tea x BOXX</span>
+            <span class="works-row-cat">Commercial / Events</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Vybelle-Swim-Week/index.html" class="works-row reveal" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">09</span>
+            <span class="works-row-title">Vybelle Swim Week</span>
+            <span class="works-row-cat">Events / Commercial</span>
+            <span class="works-row-year">2025</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+        <a href="projects/Blockaid-Miami-Consensus-2026/index.html" class="works-row reveal reveal-delay-1" style="text-decoration:none;color:inherit;">
+            <span class="works-row-num">10</span>
+            <span class="works-row-title">Blockaid: Miami Consensus</span>
+            <span class="works-row-cat">Events</span>
+            <span class="works-row-year">2026</span>
+            <span class="works-row-arrow">→</span>
+        </a>
+    </div>
+</section>
+
+<!-- MOTION CTA -->
+<section id="video" aria-labelledby="motion-heading" class="motion-cta-section">
+    <div class="section-header reveal">
+        <h2 id="motion-heading" class="section-label">Motion</h2>
+        <div class="section-meta">
+            Film &amp; video<br>Direction
+        </div>
+    </div>
+
+    <a href="motion/index.html" class="motion-cta-inner reveal" aria-label="View Motion work">
+        <div class="motion-cta-bg-word" aria-hidden="true">Motion</div>
+        <div class="motion-cta-scanlines" aria-hidden="true"></div>
+
+        <p class="motion-cta-kicker">Film &nbsp;·&nbsp; Video &nbsp;·&nbsp; Direction</p>
+        <h3 class="motion-cta-headline">
+            Moving<br><em>Images</em>
+        </h3>
+
+        <div class="motion-cta-row">
+            <div class="motion-cta-tags">
+                <span class="motion-cta-tag">Commercial</span>
+                <span class="motion-cta-tag">Events</span>
+                <span class="motion-cta-tag">Documentary</span>
+                <span class="motion-cta-tag">Music</span>
+            </div>
+            <div class="motion-cta-link">
+                View Motion Work
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+        </div>
+    </a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+    <div class="contact-bg-text" aria-hidden="true">Contact</div>
+    <p class="contact-kicker reveal">Get in Touch</p>
+    <h2 class="contact-headline reveal reveal-delay-1">
+        Let's Create<br>Something
+    </h2>
+    <a href="mailto:Novekshots@gmail.com" class="contact-email-link reveal reveal-delay-2">
+        Novekshots@gmail.com
+    </a>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <span class="footer-copy">© 2024 Vons Vizuals® — All rights reserved</span>
+    <div class="footer-links">
+        <a href="https://www.instagram.com/vons.vizuals/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#contact">Contact</a>
+    </div>
+</footer>
+
+<script>
+(function() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Custom cursor ──
+    if (!prefersReducedMotion) {
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, .p-item, .works-row, .motion-cta-inner').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+    }
+
+    // ── Intersection observer: reveal animations ──
+    if (!prefersReducedMotion) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+
+    // ── Smooth scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const id = this.getAttribute('href');
+            if (id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // ── Portfolio filter ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pItems = document.querySelectorAll('.p-item[data-category]');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            pItems.forEach(item => {
+                const match = filter === 'all' || item.dataset.category === filter;
+                item.style.display = match ? '' : 'none';
+            });
+        });
+    });
+
+    // ── Keyboard support for portfolio items ──
+    pItems.forEach(item => {
+        item.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                item.querySelector('.p-item-overlay').style.opacity = '1';
+            }
+        });
+    });
+
+    // ── Works rows keyboard ──
+    document.querySelectorAll('.works-row').forEach(row => {
+        row.addEventListener('keydown', e => {
+            if (e.key === 'Enter') row.click();
+        });
+    });
+
+
+})();
+</script>
+</body>
+</html>
